@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sancto — Remote Home Care for Your Parents in India</title>
+<meta name="description" content="Sancto is India's first remote home-care management company for families abroad. Meals, medicine, nursing, repairs and companionship — one click, wherever you are.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C2B3A;
+    --ink-soft:#48586b;
+    --ivory:#FBF7EE;
+    --paper:#F1EBDC;
+    --marigold:#E9A23B;
+    --rust:#B1502F;
+    --sage:#6E8B6A;
+    --mist:#DCE3E0;
+    --radius:14px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Karla',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Newsreader',serif;
+    font-weight:500;
+    margin:0 0 .4em;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  p{margin:0 0 1em;color:var(--ink-soft);}
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--rust);
+    display:inline-block;
+    margin-bottom:.9em;
+  }
+  section{padding:96px 0;}
+  @media(max-width:720px){section{padding:64px 0;}}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(251,247,238,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--mist);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;max-width:var(--maxw);margin:0 auto;
+  }
+  .logo{
+    font-family:'Newsreader',serif;font-size:1.5rem;font-weight:600;
+    font-style:italic;color:var(--ink);
+  }
+  .logo span{color:var(--rust);font-style:normal;}
+  .nav-links{display:flex;gap:32px;align-items:center;}
+  .nav-links a{font-size:.92rem;font-weight:500;color:var(--ink-soft);transition:color .2s;}
+  .nav-links a:hover{color:var(--rust);}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--rust);color:var(--ivory);
+    padding:12px 22px;border-radius:999px;
+    font-weight:600;font-size:.9rem;border:none;cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease;
+    font-family:'Karla',sans-serif;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(177,80,47,.28);}
+  .btn-ghost{
+    background:transparent;color:var(--ink);border:1.5px solid var(--ink);
+    padding:10.5px 20px;
+  }
+  .btn-ghost:hover{background:var(--ink);color:var(--ivory);box-shadow:none;}
+  .nav-cta{display:none;}
+  @media(max-width:900px){.nav-links a:not(.nav-cta-mobile){display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{padding:80px 0 40px;}
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;
+  }
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+  .hero h1{font-size:clamp(2.2rem,4.2vw,3.4rem);line-height:1.08;}
+  .hero h1 em{color:var(--rust);font-style:italic;}
+  .hero p.lead{font-size:1.12rem;max-width:46ch;}
+  .hero-cta-row{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;}
+  .trust-row{
+    display:flex;gap:26px;flex-wrap:wrap;margin-top:44px;
+    font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--ink-soft);
+  }
+  .trust-row span{display:flex;align-items:center;gap:8px;}
+  .trust-row .dot{width:6px;height:6px;border-radius:50%;background:var(--sage);flex:none;}
+
+  /* ---------- CLOCK SIGNATURE ---------- */
+  .clock-widget{
+    background:var(--ink);color:var(--ivory);
+    border-radius:20px;padding:34px 28px;
+    position:relative;overflow:hidden;
+  }
+  .clock-widget::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 85% -10%, rgba(233,162,59,.25), transparent 55%);
+    pointer-events:none;
+  }
+  .clock-row{display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative;}
+  .clock-card{text-align:center;flex:1;}
+  .clock-label{
+    display:block;font-family:'IBM Plex Mono',monospace;font-size:.68rem;
+    letter-spacing:.1em;text-transform:uppercase;color:#a9b6c4;margin-bottom:10px;
+  }
+  .clock-time{
+    display:block;font-family:'IBM Plex Mono',monospace;font-size:2.1rem;
+    font-weight:500;color:var(--ivory);letter-spacing:.02em;
+  }
+  .clock-city{
+    display:block;font-family:'IBM Plex Mono',monospace;font-size:.72rem;
+    color:var(--marigold);margin-top:8px;
+  }
+  .clock-thread{
+    flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;
+    width:80px;position:relative;
+  }
+  .thread-line{width:100%;height:1px;background:linear-gradient(90deg,transparent,#5b6b7d,transparent);position:relative;}
+  .thread-dot{
+    width:9px;height:9px;border-radius:50%;background:var(--marigold);
+    box-shadow:0 0 0 6px rgba(233,162,59,.18);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.25);}}
+  .clock-caption{
+    text-align:center;margin-top:22px;font-size:.82rem;color:#c7d0da;
+    position:relative;
+  }
+  .clock-caption b{color:var(--ivory);font-weight:600;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-head{max-width:640px;margin:0 auto 52px;text-align:center;}
+  .section-head.left{margin:0 0 48px;text-align:left;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.4rem);}
+
+  /* ---------- WHY / VALUE PROPS ---------- */
+  .why{background:var(--paper);}
+  .value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  @media(max-width:900px){.value-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.value-grid{grid-template-columns:1fr;}}
+  .value-card{
+    background:var(--ivory);border-radius:var(--radius);padding:26px 22px;
+    border:1px solid var(--mist);
+  }
+  .value-card h4{font-size:1.02rem;margin-bottom:.5em;}
+  .value-card p{font-size:.9rem;margin-bottom:0;}
+  .value-mark{
+    width:34px;height:34px;border-radius:9px;background:var(--sage);
+    margin-bottom:16px;display:flex;align-items:center;justify-content:center;
+    color:var(--ivory);font-family:'Newsreader',serif;font-style:italic;font-size:1.1rem;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .service-grid{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:18px;
+  }
+  @media(max-width:980px){.service-grid{grid-template-columns:repeat(3,1fr);}}
+  @media(max-width:640px){.service-grid{grid-template-columns:repeat(2,1fr);}}
+  .service-card{
+    border:1px solid var(--mist);border-radius:var(--radius);
+    padding:22px 18px;background:var(--ivory);
+    transition:border-color .2s, transform .2s;
+  }
+  .service-card:hover{border-color:var(--rust);transform:translateY(-3px);}
+  .service-mono{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--mist);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Newsreader',serif;font-style:italic;font-size:1.15rem;
+    margin-bottom:14px;
+  }
+  .service-card h4{font-size:.98rem;margin-bottom:.4em;}
+  .service-card p{font-size:.82rem;margin-bottom:0;}
+
+  /* ---------- PRICING ---------- */
+  .duration-toggle{
+    display:flex;justify-content:center;gap:6px;margin-bottom:44px;
+    background:var(--paper);padding:6px;border-radius:999px;width:fit-content;margin-inline:auto;
+  }
+  .duration-toggle button{
+    font-family:'IBM Plex Mono',monospace;font-size:.76rem;
+    padding:9px 18px;border-radius:999px;border:none;background:transparent;
+    cursor:pointer;color:var(--ink-soft);transition:.2s;
+  }
+  .duration-toggle button.active{background:var(--ink);color:var(--ivory);}
+  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media(max-width:900px){.plan-grid{grid-template-columns:1fr;}}
+  .plan-card{
+    border-radius:20px;padding:34px 28px;border:1px solid var(--mist);
+    background:var(--ivory);display:flex;flex-direction:column;
+  }
+  .plan-card.popular{
+    border-color:var(--rust);background:var(--ink);color:var(--ivory);
+    position:relative;
+  }
+  .plan-card.popular *{color:var(--ivory);}
+  .plan-card.popular p{color:#c7d0da;}
+  .popular-tag{
+    position:absolute;top:-13px;left:28px;background:var(--rust);color:var(--ivory);
+    font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.08em;
+    text-transform:uppercase;padding:5px 12px;border-radius:999px;
+  }
+  .plan-name{font-size:1.35rem;margin-bottom:.15em;}
+  .plan-tagline{font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--rust);margin-bottom:18px;}
+  .plan-card.popular .plan-tagline{color:var(--marigold);}
+  .plan-price{
+    font-family:'IBM Plex Mono',monospace;font-size:2rem;font-weight:500;margin:6px 0 2px;
+  }
+  .plan-price span{font-size:.85rem;font-weight:400;color:var(--ink-soft);}
+  .plan-card.popular .plan-price span{color:#c7d0da;}
+  .plan-list{list-style:none;padding:0;margin:22px 0 26px;flex:1;}
+  .plan-list li{
+    font-size:.87rem;padding:9px 0;border-top:1px solid var(--mist);
+    display:flex;gap:10px;
+  }
+  .plan-card.popular .plan-list li{border-top:1px solid #33465a;}
+  .plan-list li::before{content:"—";color:var(--sage);flex:none;}
+  .plan-card .btn{justify-content:center;}
+  .plan-card:not(.popular) .btn{background:var(--ink);}
+
+  .alacarte{margin-top:70px;}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;}
+  th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--mist);}
+  th{font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);font-weight:500;}
+  td.price{font-family:'IBM Plex Mono',monospace;text-align:right;}
+  th.price-h{text-align:right;}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--paper);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr;}}
+  .quote-block{
+    background:var(--ink);color:var(--ivory);border-radius:20px;padding:36px 32px;
+  }
+  .quote-block p{color:#dbe2e9;font-family:'Newsreader',serif;font-style:italic;font-size:1.2rem;line-height:1.5;margin-bottom:16px;}
+  .quote-block cite{font-family:'IBM Plex Mono',monospace;font-style:normal;font-size:.76rem;color:var(--marigold);}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{max-width:760px;margin:0 auto;}
+  details{
+    border-bottom:1px solid var(--mist);padding:22px 0;
+  }
+  summary{
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;
+    align-items:center;font-family:'Newsreader',serif;font-size:1.08rem;color:var(--ink);
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{
+    content:"+";font-family:'IBM Plex Mono',monospace;font-size:1.3rem;color:var(--rust);
+    transition:transform .25s;flex:none;margin-left:16px;
+  }
+  details[open] summary::after{transform:rotate(45deg);}
+  details p{margin-top:14px;font-size:.92rem;max-width:60ch;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--ink);color:var(--ivory);}
+  .contact .section-head h2{color:var(--ivory);}
+  .contact .section-head p{color:#c7d0da;}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  @media(max-width:900px){.contact-grid{grid-template-columns:1fr;}}
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;font-family:'IBM Plex Mono',monospace;font-size:.7rem;
+    text-transform:uppercase;letter-spacing:.08em;color:#a9b6c4;margin-bottom:8px;
+  }
+  .field input,.field select,.field textarea{
+    width:100%;background:#24374a;border:1px solid #3a4f63;color:var(--ivory);
+    border-radius:10px;padding:12px 14px;font-family:'Karla',sans-serif;font-size:.92rem;
+  }
+  .field input::placeholder,.field textarea::placeholder{color:#7d8ea0;}
+  .contact-info p{color:#c7d0da;}
+  .contact-info h4{color:var(--ivory);}
+  .contact-line{
+    display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid #33465a;
+    font-family:'IBM Plex Mono',monospace;font-size:.85rem;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:#8a99a8;padding:36px 0;border-top:1px solid #2a3d50;}
+  .footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:.8rem;}
+  .footer-row a{color:#c7d0da;}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#home" class="logo">sancto<span>.</span></a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="btn">Book a consultation</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">India's first remote home-care company</span>
+      <h1>Your parents are<br>in India. <em>You're not.</em><br>We are.</h1>
+      <p class="lead">Sancto handles meals, medicine, nursing, repairs and company at your parents' door — so distance stops being the thing you worry about most.</p>
+      <div class="hero-cta-row">
+        <a href="#contact" class="btn">Book a free consultation</a>
+        <a href="#pricing" class="btn btn-ghost">View plans &amp; pricing</a>
+      </div>
+      <div class="trust-row">
+        <span><i class="dot"></i>Verified &amp; background-checked staff</span>
+        <span><i class="dot"></i>No long-term lock-in</span>
+        <span><i class="dot"></i>Updates after every visit</span>
+      </div>
+    </div>
+
+    <div class="clock-widget">
+      <div class="clock-row">
+        <div class="clock-card">
+          <span class="clock-label" id="localLabel">Your time</span>
+          <span class="clock-time" id="localTime">--:--</span>
+          <span class="clock-city" id="localCity">detecting…</span>
+        </div>
+        <div class="clock-thread">
+          <span class="thread-dot"></span>
+          <div class="thread-line"></div>
+        </div>
+        <div class="clock-card">
+          <span class="clock-label">Their time</span>
+          <span class="clock-time" id="indiaTime">--:--</span>
+          <span class="clock-city">India · IST</span>
+        </div>
+      </div>
+      <p class="clock-caption">Whatever the gap on the clock, <b>Sancto is on the ground</b> — every day, in real time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why families choose sancto</span>
+      <h2>Built for the distance, not despite it</h2>
+    </div>
+    <div class="value-grid">
+      <div class="value-card reveal">
+        <div class="value-mark">1</div>
+        <h4>One team, every need</h4>
+        <p>Meals, cleaning, nursing, repairs, groceries, medicines, companionship — one call instead of ten different people.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-mark">✓</div>
+        <h4>Verified &amp; trained staff</h4>
+        <p>Every cook, caregiver, nurse and technician is background-checked before entering your parents' home.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-mark">i</div>
+        <h4>You stay informed</h4>
+        <p>Updates after every visit, so you always know how your parents are doing — from any country, any time zone.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-mark">~</div>
+        <h4>Flexible plans</h4>
+        <p>Monthly, or save more with 3, 6 or 12-month plans. No hidden charges, no long-term lock-in required.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What we cover</span>
+      <h2>Everything under one roof</h2>
+      <p>So your parents never manage ten vendors, and you never coordinate them from abroad.</p>
+    </div>
+    <div class="service-grid" id="serviceGrid"></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background:var(--paper);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Plans</span>
+      <h2>Choose the level of care that fits</h2>
+      <p>Pay monthly, or save more with a longer plan. Need one service only? See À-la-carte rates below.</p>
+    </div>
+
+    <div class="duration-toggle" id="durationToggle">
+      <button data-d="monthly" class="active">Monthly</button>
+      <button data-d="three">3-Month</button>
+      <button data-d="six">6-Month</button>
+      <button data-d="year">Yearly</button>
+    </div>
+
+    <div class="plan-grid" id="planGrid"></div>
+
+    <div class="alacarte">
+      <div class="section-head left">
+        <span class="eyebrow">À-la-carte</span>
+        <h2 style="font-size:1.5rem;">Just need one thing? Book it on its own.</h2>
+      </div>
+      <table>
+        <thead><tr><th>Service</th><th>Unit</th><th class="price-h">Price</th></tr></thead>
+        <tbody id="alacarteBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">Why we exist</span>
+      <h2>Care shouldn't depend on how many time zones you're across</h2>
+      <p>Sancto was built for the growing number of Indian families where children live and work abroad, while parents choose — rightly — to stay home in India. We are the local presence that distance makes impossible, so ageing at home stays a choice, not a compromise.</p>
+      <p>Every visit is verified, every update is shared, and every emergency has a plan — long before you need one.</p>
+    </div>
+    <div class="quote-block">
+      <p>"Sancto started with a phone call I couldn't answer fast enough. My parents were managing on their own in India while I was thousands of miles away, piecing together help through a cook here, a neighbour's favour there, a driver we could never quite rely on. There was no one number to call, no one person accountable for how their day actually went. So we built the team I wished had existed — verified, trained, and reachable — and gave it one job: make sure families like mine never have to choose between building a life abroad and knowing our parents are genuinely cared for at home."</p>
+      <cite>— Founder, Sancto</cite>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Questions</span>
+      <h2>Good to know</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Can I switch plans later?</summary>
+        <p>Yes — you can upgrade or downgrade at any time. We adjust it from your next billing cycle.</p>
+      </details>
+      <details>
+        <summary>What if I only need one or two services?</summary>
+        <p>You can book any service individually at our à-la-carte rate — no plan required.</p>
+      </details>
+      <details>
+        <summary>Do longer plans really save money?</summary>
+        <p>Yes. 3, 6 and 12-month plans include a discount over the monthly rate — the longer the commitment, the more you save.</p>
+      </details>
+      <details>
+        <summary>Are your staff verified?</summary>
+        <p>Every cook, maid, nurse, driver and technician is background-verified before being assigned to a home.</p>
+      </details>
+      <details>
+        <summary>How do I track visits from abroad?</summary>
+        <p>You receive an update after every visit. Premium Concierge families also get a dedicated coordinator as a single point of contact.</p>
+      </details>
+      <details>
+        <summary>Is there a minimum contract period?</summary>
+        <p>Monthly plans have no long-term lock-in. Discounted 3/6/12-month plans are prepaid for that duration.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Get started</span>
+      <h2>Let's talk about your parents' care</h2>
+      <p>Wherever you are, book a free consultation and we'll help you choose the right plan.</p>
+    </div>
+    <div class="contact-grid">
+      <form id="contactForm">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" type="text" placeholder="Anjali Rao" required>
+        </div>
+        <div class="field">
+          <label for="phone">WhatsApp / phone (with country)</label>
+          <input id="phone" type="text" placeholder="+1 415 555 0132" required>
+        </div>
+        <div class="field">
+          <label for="city">Parent's city in India</label>
+          <input id="city" type="text" placeholder="Kochi, Kerala">
+        </div>
+        <div class="field">
+          <label for="plan">Preferred plan</label>
+          <select id="plan">
+            <option>Not sure yet</option>
+            <option>Essential</option>
+            <option>Care Plus</option>
+            <option>Premium Concierge</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Anything we should know?</label>
+          <textarea id="message" rows="3" placeholder="A little about your parents' needs"></textarea>
+        </div>
+        <button type="submit" class="btn">Send &amp; get a callback</button>
+        <p id="formStatus" style="display:none;margin-top:14px;font-size:.85rem;color:var(--marigold);"></p>
+      </form>
+      <div class="contact-info">
+        <h4>Direct contact</h4>
+        <p>Prefer to skip the form? Reach us directly and we'll get back within one business day.</p>
+        <div class="contact-line"><span>Phone</span><span class="mono">+91 97466 98777</span></div>
+        <div class="contact-line"><span>WhatsApp</span><span class="mono">+91 97466 98777</span></div>
+        <div class="contact-line"><span>Email</span><span class="mono">admin@sancto.in</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© <span id="year"></span> Sancto. Remote home care, made local.</span>
+    <span><a href="#services">Services</a> &nbsp;·&nbsp; <a href="#pricing">Pricing</a> &nbsp;·&nbsp; <a href="#faq">FAQ</a></span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- live clocks ---------- */
+function pad(n){return n.toString().padStart(2,'0');}
+function updateClocks(){
+  const now = new Date();
+  const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Your area';
+  const localFmt = new Intl.DateTimeFormat([], {hour:'2-digit',minute:'2-digit',timeZone:localTz});
+  const indiaFmt = new Intl.DateTimeFormat([], {hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Kolkata'});
+  document.getElementById('localTime').textContent = localFmt.format(now);
+  document.getElementById('indiaTime').textContent = indiaFmt.format(now);
+  const cityLabel = localTz.split('/').pop().replace(/_/g,' ');
+  document.getElementById('localCity').textContent = cityLabel || 'Local time';
+}
+updateClocks();
+setInterval(updateClocks, 1000);
+
+/* ---------- services data ---------- */
+const services = [
+  ["C","Cook","Daily home-cooked meals — breakfast, lunch, dinner — made to taste and health needs (diabetic, low-salt, low-oil)."],
+  ["H","Home Cleaning","Mopping, dusting, kitchen & bathroom cleaning, laundry and ironing — a spotless home, every visit."],
+  ["G","Gardener","Watering, grass cutting, trimming and general upkeep to keep the garden neat."],
+  ["N","Home Nurse","Trained nursing care — injections, wound care, BP/sugar checks, medicine management."],
+  ["R","Home Repairs","One call for any repair — wiring, leaking taps, furniture, doors and windows."],
+  ["D","Companion & Driver","Company at home, walks, conversation — plus safe drives to the hospital, errands or outings."],
+  ["W","Wellness","Haircuts, facials, oil massage and grooming — salon comfort, delivered at home."],
+  ["T","Tank & Filter Care","Regular servicing of RO filters, solar panels and water tanks — one less thing to worry about."],
+  ["P","Pharmacy","Medicines ordered and delivered to the door — no more standing in line."],
+  ["S","Groceries","Daily essentials and groceries, bought and delivered exactly as per your list."]
+];
+const grid = document.getElementById('serviceGrid');
+services.forEach(([mark,title,desc])=>{
+  const el = document.createElement('div');
+  el.className = 'service-card reveal';
+  el.innerHTML = `<div class="service-mono">${mark}</div><h4>${title}</h4><p>${desc}</p>`;
+  grid.appendChild(el);
+});
+
+/* ---------- pricing data ---------- */
+const plans = [
+  {
+    name:"Essential", tagline:"For daily help around the house", popular:false,
+    price:{monthly:36650, three:106650, six:206700, year:404600},
+    items:["Cook — daily (lunch & dinner)","Home Cleaning — 3x/week","Groceries — weekly","Pharmacy — on-call","Home Repairs — 1 visit/month","Companion & Driver — 1 outing/week"]
+  },
+  {
+    name:"Care Plus", tagline:"For health, company & peace of mind", popular:true,
+    price:{monthly:57350, three:166900, six:323450, year:633150},
+    items:["Everything in Essential, plus:","Home Cleaning — daily","Cook — daily, all 3 meals","Home Nurse — 3x/week","Companion & Driver — 3x/week","Gardener — weekly","Home Repairs — 2 visits/month"]
+  },
+  {
+    name:"Premium Concierge", tagline:"For complete care, every day", popular:false,
+    price:{monthly:81900, three:238350, six:461900, year:904200},
+    items:["Everything in Care Plus, plus:","Home Nurse — daily","Companion & Driver — daily","Cook — all meals + snacks","Wellness — 2x/month","Home Repairs — unlimited, priority","Dedicated Coordinator"]
+  }
+];
+const durationLabel = {monthly:"/month", three:"/3 months", six:"/6 months", year:"/year"};
+const planGrid = document.getElementById('planGrid');
+function inr(n){return "₹"+n.toLocaleString('en-IN');}
+function renderPlans(duration){
+  planGrid.innerHTML = "";
+  plans.forEach(p=>{
+    const card = document.createElement('div');
+    card.className = 'plan-card reveal' + (p.popular ? ' popular' : '');
+    card.innerHTML = `
+      ${p.popular ? '<span class="popular-tag">Most popular</span>' : ''}
+      <h3 class="plan-name">${p.name}</h3>
+      <span class="plan-tagline">${p.tagline}</span>
+      <div class="plan-price">${inr(p.price[duration])} <span>${durationLabel[duration]}</span></div>
+      <ul class="plan-list">${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+      <a href="#contact" class="btn">Choose ${p.name}</a>
+    `;
+    planGrid.appendChild(card);
+  });
+}
+renderPlans('monthly');
+document.getElementById('durationToggle').addEventListener('click', e=>{
+  if(e.target.tagName !== 'BUTTON') return;
+  document.querySelectorAll('#durationToggle button').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');
+  renderPlans(e.target.dataset.d);
+});
+
+/* ---------- a la carte ---------- */
+const alacarte = [
+  ["Cook","Per Day",1040],["Home Cleaning (Maid)","Per Visit",390],["Gardener","Per Visit",330],
+  ["Home Nurse","Per Visit",780],["Electrician","Per Visit",520],["Plumber","Per Visit",520],
+  ["Carpenter","Per Visit",590],["Companion & Driver","Per Outing",650],["Wellness (Beauty Parlor)","Per Session",910],
+  ["Water Filter Servicing","Per Service",650],["Solar Panel Cleaning","Per Service",780],
+  ["Water Tank Cleaning","Per Service",650],["Pharmacy (Medicine Delivery)","Per Order",130],["Groceries / Home Delivery","Per Order",190]
+];
+const body = document.getElementById('alacarteBody');
+alacarte.forEach(([s,u,p])=>{
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${s}</td><td>${u}</td><td class="price mono">${inr(p)}</td>`;
+  body.appendChild(tr);
+});
+
+/* ---------- contact form → Google Form ---------- */
+/* STEP 1: Create a Google Form with 5 short-answer/dropdown questions in this
+   order: Name, Phone/WhatsApp, Parent's city, Preferred plan, Message.
+   STEP 2: Get your form's submission URL and entry IDs (see instructions
+   provided alongside this file) and paste them into the 6 lines below. */
+const GOOGLE_FORM_ACTION = "https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse"; // replace YOUR_FORM_ID
+const ENTRY_IDS = {
+  name:    "entry.111111111", // replace with your Name field's entry ID
+  phone:   "entry.222222222", // replace with your Phone field's entry ID
+  city:    "entry.333333333", // replace with your City field's entry ID
+  plan:    "entry.444444444", // replace with your Plan field's entry ID
+  message: "entry.555555555"  // replace with your Message field's entry ID
+};
+
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const city = document.getElementById('city').value;
+  const plan = document.getElementById('plan').value;
+  const message = document.getElementById('message').value;
+
+  const formData = new FormData();
+  formData.append(ENTRY_IDS.name, name);
+  formData.append(ENTRY_IDS.phone, phone);
+  formData.append(ENTRY_IDS.city, city);
+  formData.append(ENTRY_IDS.plan, plan);
+  formData.append(ENTRY_IDS.message, message);
+
+  const statusEl = document.getElementById('formStatus');
+
+  if(GOOGLE_FORM_ACTION.includes('YOUR_FORM_ID')){
+    // Google Form not connected yet — fall back to email so nothing is lost.
+    const body = `Name: ${name}%0APhone/WhatsApp: ${phone}%0AParent's city: ${city}%0APreferred plan: ${plan}%0AMessage: ${message}`;
+    window.location.href = `mailto:admin@sancto.in?subject=Consultation request from ${encodeURIComponent(name)}&body=${body}`;
+    return;
+  }
+
+  fetch(GOOGLE_FORM_ACTION, { method: 'POST', mode: 'no-cors', body: formData })
+    .then(()=>{
+      statusEl.textContent = "Thanks — we'll call you back within one business day.";
+      statusEl.style.display = 'block';
+      document.getElementById('contactForm').reset();
+    })
+    .catch(()=>{
+      statusEl.textContent = "Something went wrong — please WhatsApp us at +91 97466 98777 instead.";
+      statusEl.style.display = 'block';
+    });
+});
+
+/* ---------- scroll reveal ---------- */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){ entry.target.classList.add('in-view'); io.unobserve(entry.target); }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
